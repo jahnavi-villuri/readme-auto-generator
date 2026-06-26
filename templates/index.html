@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>README Auto Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🛠️ README Auto Generator</h1>
+        <p class="subtitle">Upskilling Project - Build Professional Documentation Instantly</p>
+        
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="success-alert">
+                    {% for message in messages %}
+                        <h3>🎉 {{ message }}</h3>
+                    {% endfor %}
+                    <a href="/download" class="btn-download">📥 Download README.md</a>
+                    <a href="/" class="btn-secondary">Generate Another</a>
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% if not get_flashed_messages() %}
+            <form method="POST" action="/">
+                <div class="form-group">
+                    <label for="title">Project Title</label>
+                    <input type="text" id="title" name="title" placeholder="e.g., Student Management System" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Project Description</label>
+                    <textarea id="description" name="description" rows="3" placeholder="What does your project do? Why did you build it?" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="features">Features (Separate with commas)</label>
+                    <input type="text" id="features" name="features" placeholder="e.g., User Authentication, Dark Mode, Data Analytics">
+                </div>
+
+                <div class="form-group">
+                    <label for="installation">Installation Commands</label>
+                    <textarea id="installation" name="installation" rows="2" placeholder="e.g., pip install -r requirements.txt"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="usage">Usage Commands / Examples</label>
+                    <textarea id="usage" name="usage" rows="2" placeholder="e.g., python app.py"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="license">License</label>
+                    <select id="license" name="license">
+                        <option value="MIT">MIT</option>
+                        <option value="Apache 2.0">Apache 2.0</option>
+                        <option value="GPL v3">GPL v3</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="author">Author Name</label>
+                    <input type="text" id="author" name="author" placeholder="e.g., John Doe">
+                </div>
+
+                <button type="submit" class="btn-submit">Generate Markdown 🚀</button>
+            </form>
+            {% endif %}
+    </div>
+</body>
+</html>
